@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Quantum Lovable",
+  "version": "4.3",
+  "description": "Extensão premium com validação de licença, modo plano e automação inteligente.",
+  "permissions": ["storage", "activeTab", "scripting", "tabs", "sidePanel", "cookies"],
+  "host_permissions": [
+    "https://*.lovable.dev/*",
+    "https://api.lovable.dev/*",
+    "https://lovable.dev/*",
+    "https://lovable-api.com/*",
+    "https://echnvnfamojrwdemcjmu.supabase.co/*",
+    "https://ynvrijkuampxpsmshftm.supabase.co/*"
+  ],
+  "action": {},
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": [
+      "https://*.lovable.dev/*",
+      "https://lovable.dev/*",
+      "https://api.lovable.dev/*"
+    ],
+    "js": ["jszip.min.js", "hwFingerprint.js", "content-templates.js", "content.js"],
+    "css": ["floating.css"],
+    "run_at": "document_idle"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["pageHook.js"],
+    "matches": ["https://*.lovable.dev/*", "https://lovable.dev/*"]
+  }]
+}
